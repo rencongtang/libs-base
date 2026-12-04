@@ -21,7 +21,7 @@ GNUSTEP_LOCAL_ADDITIONAL_MAKEFILES="/workspace/libs-base/base.make";\
 ADDITIONAL_INCLUDE_DIRS="-I/workspace/libs-base/Headers -I/workspace/libs-base/Source/.";\
 ADDITIONAL_LIB_DIRS="-L/workspace/libs-base/Source/./obj";\
 if [ "linux-gnu" != "windows" -a "linux-gnu" != "mingw32" ]; then \
-	PATH="/workspace/libs-base/Tools/./obj:/root/GNUstep/Tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin";\
+	PATH="/workspace/libs-base/Tools/./obj:/workspace/libs-base/.venv/bin:/root/GNUstep/Tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin";\
 	ADDITIONAL_LDFLAGS="-Wl,-rpath,/workspace/libs-base/Source/./obj";\
 	LD_LIBRARY_PATH="/workspace/libs-base/Source/./obj:/root/GNUstep/Library/Libraries:/usr/local/lib";\
 	export PATH;\
@@ -37,6 +37,7 @@ if [ "no" = "yes" ]; then \
   gnustep-tests --timeout 300 'base/';\
         fi; \
 )
+--- Running tests in base/AdditionalTests ---
 --- Running tests in base/Functions ---
 --- Running tests in base/GSFFIInvocation ---
 --- Running tests in base/GSIMap ---
@@ -53,7 +54,7 @@ Failed set:        basic.m:9 ... problem in TLS support.
 --- Running tests in base/GSXML ---
 
 base/GSXML/basic.m:
-Failed test:     (2026-12-03 21:21:04.500 UTC) basic.m:199 ... plist containing string is valid
+Failed test:     (2026-12-04 16:51:02.511 UTC) basic.m:199 ... plist containing string is valid
 --- Running tests in base/GarbageCollection ---
 --- Running tests in base/KVC ---
 --- Running tests in base/NSAffineTransform ---
@@ -78,31 +79,31 @@ Skipped set:       resources.m 48 ... it looks like GNUstep-base is not yet inst
 --- Running tests in base/NSCalendarDate ---
 
 base/NSCalendarDate/basic.m:
-Failed test:     (2026-12-03 21:21:14.285 GMT) /usr/local/share/GNUstep/Makefiles/TestFramework/ObjectTesting.h:185 ... NSCalendarDate is a known className
+Failed test:     (2026-12-04 16:51:15.234 GMT) /usr/local/share/GNUstep/Makefiles/TestFramework/ObjectTesting.h:185 ... NSCalendarDate is a known className
 
 base/NSCalendarDate/general.m:
-Failed test:     (2026-12-03 21:21:14.323 GMT) general.m:14 ... +distantFuture is in the future
+Failed test:     (2026-12-04 16:51:15.285 GMT) general.m:14 ... +distantFuture is in the future
 
 base/NSCalendarDate/growname.m:
-Failed test:     (2026-12-03 21:21:14.389 GMT)   growname.m:45 ... a locale month name longer than the buffer increment does not overflow
+Failed test:     (2026-12-04 16:51:15.357 GMT)   growname.m:45 ... a locale month name longer than the buffer increment does not overflow
 
 base/NSCalendarDate/test00.m:
 Failed file:  test00.m aborted without running all tests!
-Failed test:     (2026-12-03 21:21:14.439 GMT) test00.m:36 ... +calendarDate works
+Failed test:     (2026-12-04 16:51:15.412 GMT) test00.m:36 ... +calendarDate works
 
 base/NSCalendarDate/test01.m:
 Failed file:  test01.m aborted without running all tests!
 
 base/NSCalendarDate/test02.m:
-Failed test:     (2026-12-03 21:21:14.501 GMT)   test02.m:77 ... got time zone for dates
-Failed test:     (2026-12-03 21:21:14.501 GMT)   test02.m:86 ... myBirthday has expected time zone
-Failed test:     (2026-12-03 21:21:14.501 GMT)   test02.m:95 ... anotherDay has expected time zone
-Failed test:     (2026-12-03 21:21:14.504 GMT)   test02.m:179 ... %Z format works in description
-Failed test:     (2026-12-03 21:21:14.505 GMT)   test02.m:183 ... %z format works in description
-Failed test:     (2026-12-03 21:21:14.505 GMT)   test02.m:203 ... %H%M format works in description
+Failed test:     (2026-12-04 16:51:15.501 GMT)   test02.m:77 ... got time zone for dates
+Failed test:     (2026-12-04 16:51:15.501 GMT)   test02.m:86 ... myBirthday has expected time zone
+Failed test:     (2026-12-04 16:51:15.501 GMT)   test02.m:95 ... anotherDay has expected time zone
+Failed test:     (2026-12-04 16:51:15.504 GMT)   test02.m:179 ... %Z format works in description
+Failed test:     (2026-12-04 16:51:15.504 GMT)   test02.m:183 ... %z format works in description
+Failed test:     (2026-12-04 16:51:15.505 GMT)   test02.m:203 ... %H%M format works in description
 
 base/NSCalendarDate/test03.m:
-Failed test:     (2026-12-03 21:21:14.539 GMT) test03.m:54 ... format date for 8640000000
+Failed test:     (2026-12-04 16:51:15.549 GMT) test03.m:54 ... format date for 8640000000
 --- Running tests in base/NSCharacterSet ---
 --- Running tests in base/NSConnection ---
 --- Running tests in base/NSCountedSet ---
@@ -125,8 +126,8 @@ Failed test:     (2026-12-03 21:21:14.539 GMT) test03.m:54 ... format date for 8
 --- Running tests in base/NSFileManager ---
 
 base/NSFileManager/general.m:
-Failed test:     (2026-12-03 21:21:38.508 UTC) general.m:206 ... copy modification date equals original
-Failed test:     (2026-12-03 21:21:38.519 UTC) general.m:282 ... NSFileManager isExecutableFileAtPath: works
+Failed test:     (2026-12-04 16:51:41.701 UTC) general.m:206 ... copy modification date equals original
+Failed test:     (2026-12-04 16:51:41.714 UTC) general.m:282 ... NSFileManager isExecutableFileAtPath: works
 --- Running tests in base/NSHTTPCookie ---
 --- Running tests in base/NSHashTable ---
 --- Running tests in base/NSHost ---
@@ -202,11 +203,11 @@ base/NSTimeZone/create.m:
 Failed file:  create.m aborted without running all tests!
 
 base/NSTimeZone/localtime.m:
-Failed test:     (2026-12-03 21:23:20.582 GMT) localtime.m:65 ... +timeZoneWithName works
-Failed test:     (2026-12-03 21:23:20.583 GMT) localtime.m:70 ... pre-1996 standard time offset vs UTC found for System Europe/Paris
-Failed test:     (2026-12-03 21:23:20.583 GMT) localtime.m:74 ... pre-1996 DST time offset vs UTC found for System Europe/Paris
-Failed test:     (2026-12-03 21:23:20.583 GMT) localtime.m:79 ... post-1996 standard time offset vs UTC found for System Europe/Paris
-Failed test:     (2026-12-03 21:23:20.583 GMT) localtime.m:83 ... post-1996 DST time offset vs UTC found for System Europe/Paris
+Failed test:     (2026-12-04 16:53:35.694 GMT) localtime.m:65 ... +timeZoneWithName works
+Failed test:     (2026-12-04 16:53:35.694 GMT) localtime.m:70 ... pre-1996 standard time offset vs UTC found for System Europe/Paris
+Failed test:     (2026-12-04 16:53:35.695 GMT) localtime.m:74 ... pre-1996 DST time offset vs UTC found for System Europe/Paris
+Failed test:     (2026-12-04 16:53:35.695 GMT) localtime.m:79 ... post-1996 standard time offset vs UTC found for System Europe/Paris
+Failed test:     (2026-12-04 16:53:35.695 GMT) localtime.m:83 ... post-1996 DST time offset vs UTC found for System Europe/Paris
 
 base/NSTimeZone/use.m:
 Failed file:  use.m aborted without running all tests!
@@ -234,7 +235,7 @@ Failed file:  use.m aborted without running all tests!
 --- Running tests in base/coding ---
 --- Running tests in base/headers ---
 
-  14322 Passed tests
+  14330 Passed tests
      49 Dashed hopes
      19 Failed tests
       7 Skipped sets
